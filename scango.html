@@ -1152,11 +1152,11 @@ async function runStep(step) {
           'metadata.store_id': STORE.club_number,
           'metadata.store_name': STORE.name,
           'shipping.address': STORE.name + ' — store address (not the member\'s home)',
-          'shipping.email / phone_number': 'the member\'s (per BOPIS spec, for fraud matching)'
+          'shipping.phone_number': CHECKOUT_PAYLOAD.shipping.phone_number + ' (stays the member\'s)',
+          'shipping.email': CHECKOUT_PAYLOAD.shipping.email + ' (stays the member\'s)'
         },
-        'Scan & Go is an in-club pickup, so it is sent as BOPIS: the shipping address is the pickup store while the shipping email/phone stay the member\'s. BOPIS="true" is the fraud/underwriting flag; fulfillment_type is the reporting dimension; checkout_channel_type reflects the native app (iOS/ANDROID); store_id identifies the club; financing_program selects the Affirm program. Everything else (use_vcn, Read Card, TSS paymentToken) is unchanged from the web VCN flow.',
+        'Scan & Go is an in-club pickup, so it is sent as BOPIS: the shipping address is the pickup store while shipping.phone_number and shipping.email stay the member\'s (per BOPIS spec, for fraud matching). BOPIS="true" is the fraud/underwriting flag; fulfillment_type is the reporting dimension; checkout_channel_type reflects the native app (iOS/ANDROID); store_id identifies the club; financing_program selects the Affirm program. Everything else (use_vcn, Read Card, TSS paymentToken) is unchanged from the web VCN flow.',
         [
-          { label: 'BOPIS (Buy Online Pickup In Store)', url: 'https://app.notion.com/p/a9436ca263c44648adcc2ea11649b285' },
           { label: 'The Metadata Object', url: 'https://docs.affirm.com/developers/reference/the-metadata-object' },
           { label: 'The Checkout Object', url: 'https://docs.affirm.com/developers/reference/the-checkout-object' }
         ]);
